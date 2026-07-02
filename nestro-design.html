@@ -1,0 +1,4754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nestro — Curated Furniture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --br: #8B5E3C;
+      --brl: #C6A27E;
+      --brlx: #D6BFA7;
+      --bg: #F8F5F1;
+      --bg2: #FAFAF9;
+      --dark: #1A1208;
+      --dark2: #2C2016;
+      --text: #1E1E1E;
+      --text2: #444444;
+      --text3: #6B7280;
+      --bord: #E8E0D5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ── NAV ── */
+    .navbar {
+      background: rgba(250, 250, 249, 0.97);
+      border-bottom: 0.5px solid var(--bord);
+      padding: 0 28px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .nav-logo span {
+      color: var(--br);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      color: var(--text3);
+      border: none;
+      background: none;
+      transition: all .15s;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      background: #F0EBE3;
+      color: var(--br);
+    }
+
+    .nav-tab.active {
+      background: #F0EBE3;
+      color: var(--br);
+      font-weight: 500;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text2);
+      font-size: 16px;
+      transition: all .15s;
+      position: relative;
+    }
+
+    .nav-icon:hover {
+      background: #EDE5DA;
+      color: var(--br);
+    }
+
+    .cart-dot::after {
+      content: '3';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 14px;
+      height: 14px;
+      background: var(--br);
+      border-radius: 50%;
+      font-size: 8px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 14px;
+      text-align: center;
+    }
+
+    .user-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F0EBE3;
+      border: 1.5px solid var(--brl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--br);
+      font-size: 15px;
+      transition: all .15s;
+    }
+
+    .user-icon-wrap:hover {
+      background: var(--brl);
+      color: #fff;
+    }
+
+    /* ── SHARED ── */
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--br);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text3);
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--br);
+      color: #FFF8F3;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 11px 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+    }
+
+    .btn-outline {
+      background: none;
+      color: var(--br);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 10px 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid var(--brl);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+    }
+
+    .divider {
+      border: none;
+      border-top: 0.5px solid var(--bord);
+      margin: 32px 0;
+    }
+
+    /* ══════════════════ HOME ══════════════════ */
+    .home-hero {
+      margin: 20px 24px;
+      background: var(--dark2);
+      border-radius: 16px;
+      height: 420px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .7s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+    }
+
+    .hero-slide-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-slide-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-slide-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(26,18,8,0.92) 0%, rgba(26,18,8,0.72) 38%, rgba(26,18,8,0.25) 68%, rgba(26,18,8,0.05) 100%);
+    }
+
+    .hero-dots {
+      position: absolute;
+      left: 52px;
+      bottom: 28px;
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .hero-dot {
+      width: 22px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.28);
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .hero-dot.active {
+      background: var(--brl);
+    }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: background .2s;
+      font-size: 15px;
+    }
+
+    .hero-arrow:hover {
+      background: rgba(255,255,255,0.22);
+    }
+
+    .hero-arrow.prev { left: 18px; }
+    .hero-arrow.next { right: 18px; }
+
+    .home-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 52px;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brl);
+      margin-bottom: 16px;
+    }
+
+    .hero-h1 {
+      font-size: 42px;
+      font-weight: 400;
+      color: #FAF7F4;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--brlx);
+    }
+
+    .hero-p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.75;
+      max-width: 340px;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 22px;
+      padding: 0 24px;
+      margin-top: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-card {
+      background: none;
+      border: none;
+      padding: 0;
+      min-width: 88px;
+      flex-shrink: 0;
+      cursor: pointer;
+      text-align: center;
+      transition: transform .15s;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .cat-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 10px;
+      border: 2px solid var(--bord);
+      transition: border-color .15s, box-shadow .15s;
+      background: #F0EBE3;
+    }
+
+    .cat-card:hover .cat-circle {
+      border-color: var(--br);
+      box-shadow: 0 6px 16px rgba(139, 94, 60, 0.18);
+    }
+
+    .cat-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cat-icon {
+      font-size: 24px;
+      color: var(--br);
+      margin-bottom: 8px;
+    }
+
+    .cat-name {
+      font-size: 12px;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .cat-count {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .home-section {
+      padding: 32px 24px 0;
+    }
+
+    .home-section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .see-all {
+      font-size: 11px;
+      color: var(--br);
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--brl);
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .feat-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .feat-card:hover {
+      border-color: var(--brl);
+      transform: translateY(-3px);
+    }
+
+    .feat-img {
+      height: 160px;
+      background: #F5F0EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feat-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .feat-card:hover .feat-img img {
+      transform: scale(1.06);
+    }
+
+    .feat-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--br);
+      color: #fff;
+      font-size: 9px;
+      padding: 3px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+    }
+
+    .feat-body {
+      padding: 12px;
+    }
+
+    .feat-cat {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 4px;
+    }
+
+    .feat-name {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .feat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feat-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .feat-stars {
+      font-size: 10px;
+      color: var(--brl);
+    }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+      height: 380px;
+    }
+
+    .room-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      grid-row: span 2;
+    }
+
+    .room-tile.small {
+      grid-row: span 1;
+    }
+
+    .room-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .room-tile:hover img {
+      transform: scale(1.06);
+    }
+
+    .room-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(26,18,8,0) 40%, rgba(26,18,8,0.75) 100%);
+    }
+
+    .room-tile-label {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      z-index: 2;
+      color: #FAF7F4;
+    }
+
+    .room-tile-name {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .room-tile-count {
+      font-size: 10px;
+      color: var(--brlx);
+      letter-spacing: 0.06em;
+    }
+
+    .craft-section {
+      margin: 32px 24px 0;
+      background: var(--dark2);
+      border-radius: 16px;
+      padding: 44px 52px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .craft-copy .hero-eyebrow {
+      color: var(--brl);
+    }
+
+    .craft-title {
+      font-size: 26px;
+      font-weight: 400;
+      color: #FAF7F4;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 12px 0 14px;
+    }
+
+    .craft-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 26px;
+    }
+
+    .craft-stats {
+      display: flex;
+      gap: 34px;
+    }
+
+    .craft-stat-num {
+      font-size: 22px;
+      color: var(--brlx);
+      font-weight: 500;
+    }
+
+    .craft-stat-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .craft-imgwrap {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 260px;
+    }
+
+    .craft-imgwrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .usp-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--bord);
+      margin: 32px 24px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 0.5px solid var(--bord);
+    }
+
+    .usp-item {
+      background: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .usp-icon {
+      font-size: 22px;
+      color: var(--br);
+      margin-bottom: 8px;
+    }
+
+    .usp-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .usp-sub {
+      font-size: 10px;
+      color: var(--text3);
+      line-height: 1.5;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .testi-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .testi-stars {
+      font-size: 11px;
+      color: var(--brl);
+      margin-bottom: 10px;
+    }
+
+    .testi-text {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .testi-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F0EBE3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--br);
+    }
+
+    .testi-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .testi-loc {
+      font-size: 10px;
+      color: var(--text3);
+    }
+
+    .home-banner {
+      margin: 32px 24px;
+      background: var(--dark);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .home-banner-left .tag {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brl);
+      margin-bottom: 8px;
+    }
+
+    .home-banner-left h3 {
+      font-size: 20px;
+      color: #FAF7F4;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .home-banner-left p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.6;
+    }
+
+    .newsletter-row {
+      display: flex;
+      gap: 0;
+    }
+
+    .nl-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 0.5px solid rgba(198, 162, 126, 0.35);
+      border-right: none;
+      border-radius: 4px 0 0 4px;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: var(--brlx);
+      outline: none;
+      width: 220px;
+      font-family: inherit;
+    }
+
+    .nl-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .nl-btn {
+      background: var(--br);
+      border: none;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 0 4px 4px 0;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ══════════════════ STORE ══════════════════ */
+    .store-hero {
+      margin: 20px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2C2016 0%, #3D2B1A 60%, #5A3D24 100%);
+      height: 300px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .store-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(198, 162, 126, 0.1) 0%, transparent 70%);
+    }
+
+    .store-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 52px;
+    }
+
+    .store-hero-tag {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brl);
+      margin-bottom: 16px;
+    }
+
+    .store-hero-title {
+      font-size: 34px;
+      font-weight: 400;
+      color: #FAF7F4;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .store-hero-title em {
+      font-style: italic;
+      color: var(--brlx);
+    }
+
+    .store-hero-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 320px;
+    }
+
+    .store-hero-visual {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+    }
+
+    .store-main {
+      display: flex;
+      gap: 0;
+      padding: 20px 24px;
+      align-items: flex-start;
+    }
+
+    .store-sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      background: #fff;
+      border-radius: 12px;
+      border: 0.5px solid var(--bord);
+      padding: 22px;
+      position: sticky;
+      top: 72px;
+    }
+
+    .sb-title {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .filter-group {
+      margin-bottom: 22px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 11px;
+      letter-spacing: 0.03em;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .filter-check {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1px solid var(--brlx);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+    }
+
+    .filter-check.on {
+      background: var(--br);
+      border-color: var(--br);
+    }
+
+    .filter-check.on::after {
+      content: '';
+      width: 7px;
+      height: 4px;
+      border-left: 1.5px solid #fff;
+      border-bottom: 1.5px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px);
+      display: block;
+    }
+
+    .filter-text {
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .filter-count {
+      font-size: 10px;
+      color: var(--text3);
+      margin-left: auto;
+    }
+
+    .price-inputs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .price-input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--text2);
+      background: var(--bg2);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .price-sep {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all .15s;
+    }
+
+    .swatch.on {
+      border-color: var(--br);
+    }
+
+    .filter-divider {
+      border: none;
+      border-top: 0.5px solid #F0EBE3;
+      margin: 14px 0;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+
+    .st {
+      font-size: 11px;
+      color: var(--brl);
+    }
+
+    .st.e {
+      color: var(--bord);
+    }
+
+    .store-content {
+      flex: 1;
+      min-width: 0;
+      padding-left: 20px;
+    }
+
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-radius: 10px;
+      border: 0.5px solid var(--bord);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+
+    .result-count {
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    .result-count strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .sort-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .active-filter {
+      background: #F5EDE4;
+      color: var(--br);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .sort-select {
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text2);
+      background: var(--bg2);
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 0.5px solid #EDE5DA;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .2s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brlx);
+      box-shadow: 0 8px 28px rgba(139, 94, 60, 0.1);
+    }
+
+    .card-image-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #F5F0EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+
+    .product-card:hover .card-image-wrap img {
+      transform: scale(1.07);
+    }
+
+    .card-wishlist {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text2);
+      font-size: 13px;
+      z-index: 3;
+      transition: all .15s;
+    }
+
+    .card-wishlist:hover {
+      color: var(--br);
+      transform: scale(1.1);
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--br);
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--dark2);
+      color: var(--brlx);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    .quick-add {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(44, 32, 22, 0.88);
+      color: var(--brlx);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-align: center;
+      padding: 10px;
+      opacity: 0;
+      transition: opacity .2s;
+      text-transform: uppercase;
+    }
+
+    .product-card:hover .quick-add {
+      opacity: 1;
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .card-cat {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 5px;
+    }
+
+    .card-name {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .card-rating .r {
+      font-size: 10px;
+      color: var(--brl);
+    }
+
+    .card-rating .n {
+      font-size: 10px;
+      color: var(--text3);
+    }
+
+    .card-price {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .price-main {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .price-old {
+      font-size: 11px;
+      color: var(--text3);
+      text-decoration: line-through;
+    }
+
+    .promo-banner {
+      background: var(--dark2);
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .promo-text {
+      font-size: 12px;
+      color: var(--brlx);
+      letter-spacing: 0.06em;
+    }
+
+    .promo-title {
+      font-size: 16px;
+      color: #FAF7F4;
+      font-weight: 400;
+      margin: 4px 0;
+    }
+
+    .promo-cta {
+      background: var(--br);
+      color: #FFF8F3;
+      font-size: 11px;
+      padding: 9px 18px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 28px 0 8px;
+    }
+
+    .page-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+      border: 0.5px solid var(--bord);
+      color: var(--text2);
+    }
+
+    .page-btn.active {
+      background: var(--br);
+      color: #fff;
+      border-color: var(--br);
+    }
+
+    .page-btn:hover:not(.active) {
+      border-color: var(--brl);
+      color: var(--br);
+    }
+
+    .load-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      padding-bottom: 32px;
+    }
+
+    .load-more-btn {
+      border: 0.5px solid var(--brl);
+      color: var(--br);
+      background: none;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      padding: 11px 32px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-family: inherit;
+    }
+
+    /* ══════════════════ PRODUCT VIEW ══════════════════ */
+    .pv-back {
+      padding: 18px 28px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text3);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+
+    .pv-back:hover {
+      color: var(--br);
+    }
+
+    .pv-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0 24px 40px;
+    }
+
+    .pv-gallery {
+      padding-right: 32px;
+    }
+
+    .pv-main-img {
+      background: #F5F0EB;
+      border-radius: 14px;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pv-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--br);
+      color: #fff;
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .pv-thumbs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pv-thumb {
+      width: 72px;
+      height: 72px;
+      background: #EDE8E2;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+      overflow: hidden;
+    }
+
+    .pv-thumb.active {
+      border-color: var(--br);
+    }
+
+    .pv-thumb:hover {
+      border-color: var(--brl);
+    }
+
+    .pv-info {
+      padding-left: 4px;
+      padding-top: 8px;
+    }
+
+    .pv-cat {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 8px;
+    }
+
+    .pv-name {
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .pv-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pv-stars {
+      font-size: 13px;
+      color: var(--brl);
+    }
+
+    .pv-rating-count {
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    .pv-rating-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--bord);
+    }
+
+    .pv-in-stock {
+      font-size: 12px;
+      color: #3B6D11;
+    }
+
+    .pv-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 22px;
+      border-bottom: 0.5px solid var(--bord);
+    }
+
+    .pv-price {
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .pv-old-price {
+      font-size: 16px;
+      color: var(--text3);
+      text-decoration: line-through;
+    }
+
+    .pv-savings {
+      font-size: 12px;
+      color: #3B6D11;
+      background: #EAF3DE;
+      padding: 3px 9px;
+      border-radius: 10px;
+    }
+
+    .pv-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .pv-colors {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pv-color {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all .15s;
+    }
+
+    .pv-color.sel {
+      border-color: var(--br);
+      box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.15);
+    }
+
+    .pv-sizes {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .pv-size {
+      padding: 8px 16px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .pv-size.sel {
+      border-color: var(--br);
+      background: #FFF8F5;
+      color: var(--br);
+    }
+
+    .pv-size:hover:not(.sel) {
+      border-color: var(--brl);
+    }
+
+    .pv-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .pv-qty {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .pv-qty-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: var(--bg2);
+      color: var(--text2);
+      font-size: 14px;
+      border: none;
+      transition: background .15s;
+    }
+
+    .pv-qty-btn:hover {
+      background: #EDE5DA;
+      color: var(--br);
+    }
+
+    .pv-qty-num {
+      width: 42px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 500;
+      border-left: 0.5px solid var(--bord);
+      border-right: 0.5px solid var(--bord);
+    }
+
+    .pv-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .pv-add-cart {
+      flex: 1;
+      background: var(--br);
+      color: #FFF8F3;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 13px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .pv-buy-now {
+      flex: 1;
+      background: var(--dark2);
+      color: var(--brlx);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 13px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .pv-usp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pv-usp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg2);
+      border-radius: 8px;
+      border: 0.5px solid var(--bord);
+    }
+
+    .pv-usp i {
+      font-size: 16px;
+      color: var(--br);
+    }
+
+    .pv-usp-text {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.4;
+    }
+
+    .pv-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 0.5px solid var(--bord);
+      margin-bottom: 18px;
+    }
+
+    .pv-tab {
+      font-size: 12px;
+      padding: 0 0 10px;
+      margin-right: 22px;
+      cursor: pointer;
+      color: var(--text3);
+      border-bottom: 2px solid transparent;
+    }
+
+    .pv-tab.active {
+      color: var(--br);
+      border-bottom-color: var(--br);
+    }
+
+    .pv-tab-content {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.8;
+    }
+
+    .pv-spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 0.5px solid var(--bord);
+      font-size: 12px;
+    }
+
+    .pv-spec-key {
+      color: var(--text3);
+    }
+
+    .pv-spec-val {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ══════════════════ PROFILE ══════════════════ */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    .profile-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #F0EBE3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--br);
+      margin: 0 auto 12px;
+    }
+
+    .profile-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .profile-email {
+      font-size: 11px;
+      color: var(--text3);
+      margin-bottom: 14px;
+    }
+
+    .profile-badge {
+      background: #F5EDE4;
+      color: var(--br);
+      font-size: 10px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      display: inline-block;
+      letter-spacing: 0.08em;
+    }
+
+    .prof-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text2);
+    }
+
+    .prof-nav-item:hover {
+      background: #F5EDE4;
+      color: var(--br);
+    }
+
+    .prof-nav-item.active {
+      background: #F5EDE4;
+      color: var(--br);
+      font-weight: 500;
+    }
+
+    .prof-nav-item i {
+      font-size: 15px;
+    }
+
+    .profile-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .prof-section {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .prof-sec-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 0.5px solid var(--bord);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field label {
+      font-size: 11px;
+      color: var(--text3);
+      display: block;
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--bg2);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-field input:focus {
+      border-color: var(--brl);
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 0.5px solid var(--bord);
+    }
+
+    .order-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-thumb {
+      width: 48px;
+      height: 48px;
+      background: #F5F0EB;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--brl);
+      flex-shrink: 0;
+    }
+
+    .order-info {
+      flex: 1;
+    }
+
+    .order-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .order-meta {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .order-status {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 10px;
+    }
+
+    .status-delivered {
+      background: #EAF3DE;
+      color: #3B6D11;
+    }
+
+    .status-transit {
+      background: #FAEEDA;
+      color: #854F0B;
+    }
+
+    .order-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--br);
+      margin-bottom: 3px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 0.04em;
+    }
+
+    .address-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .addr-card {
+      border: 0.5px solid var(--bord);
+      border-radius: 8px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .addr-default {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      background: #F5EDE4;
+      color: var(--br);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .addr-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .addr-text {
+      font-size: 11px;
+      color: var(--text3);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════ ABOUT ══════════════════ */
+    .about-hero {
+      background: var(--dark2);
+      margin: 20px 24px;
+      border-radius: 14px;
+      padding: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-hero h1 {
+      font-size: 36px;
+      color: #FAF7F4;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .about-hero h1 em {
+      font-style: italic;
+      color: var(--brlx);
+    }
+
+    .about-hero p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.75;
+    }
+
+    .about-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-section {
+      padding: 32px 24px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-img-placeholder {
+      background: #EDE5DA;
+      border-radius: 12px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: var(--brl);
+    }
+
+    .value-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .value-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .value-icon {
+      font-size: 22px;
+      color: var(--br);
+      margin-bottom: 10px;
+    }
+
+    .value-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .value-text {
+      font-size: 11px;
+      color: var(--text3);
+      line-height: 1.6;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .team-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .team-img {
+      height: 120px;
+      background: #F0EBE3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--br);
+    }
+
+    .team-body {
+      padding: 14px;
+    }
+
+    .team-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .team-role {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bord);
+    }
+
+    .milestone {
+      background: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .milestone-num {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--br);
+      margin-bottom: 4px;
+    }
+
+    .milestone-label {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    /* ══════════════════ CONTACT ══════════════════ */
+    .contact-layout {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 24px;
+    }
+
+    .contact-info-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .contact-info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .contact-info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: #F5EDE4;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--br);
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .contact-info-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text3);
+      margin-bottom: 3px;
+    }
+
+    .contact-info-val {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .map-placeholder {
+      background: var(--dark2);
+      border-radius: 12px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brl);
+      font-size: 13px;
+    }
+
+    .contact-form-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .contact-form-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .contact-form-sub {
+      font-size: 12px;
+      color: var(--text3);
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cf label {
+      font-size: 11px;
+      color: var(--text3);
+      display: block;
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .cf input,
+    .cf select,
+    .cf textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--bg2);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .cf textarea {
+      resize: none;
+      line-height: 1.6;
+    }
+
+    .cf input:focus,
+    .cf select:focus,
+    .cf textarea:focus {
+      border-color: var(--brl);
+    }
+
+    .cf-full {
+      margin-bottom: 14px;
+    }
+
+    .showroom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 0;
+    }
+
+    .showroom-card {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .showroom-city {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .showroom-addr {
+      font-size: 10px;
+      color: var(--text3);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .showroom-hours {
+      font-size: 10px;
+      color: var(--br);
+    }
+
+    /* ══════════════════ CHECKOUT ══════════════════ */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 0;
+      min-height: 100vh;
+    }
+
+    .checkout-left {
+      padding: 28px 32px;
+      border-right: 0.5px solid var(--bord);
+    }
+
+    .checkout-right {
+      padding: 28px 28px;
+      background: var(--bg2);
+    }
+
+    .checkout-logo {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .checkout-logo span {
+      color: var(--br);
+    }
+
+    .checkout-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .step.active {
+      color: var(--br);
+    }
+
+    .step.done {
+      color: var(--brl);
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bord);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 500;
+    }
+
+    .step.active .step-num {
+      background: var(--br);
+      color: #fff;
+    }
+
+    .step.done .step-num {
+      background: var(--brl);
+      color: #fff;
+    }
+
+    .step-sep {
+      width: 28px;
+      height: 0.5px;
+      background: var(--bord);
+    }
+
+    .chk-section-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .chk-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .chk-field label {
+      font-size: 11px;
+      color: var(--text3);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .chk-field input,
+    .chk-field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .chk-field input:focus {
+      border-color: var(--brl);
+    }
+
+    .chk-field-full {
+      grid-column: 1/-1;
+    }
+
+    .ship-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 0.5px solid var(--bord);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .ship-option.selected {
+      border-color: var(--br);
+      background: #FFF8F5;
+    }
+
+    .ship-radio {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ship-radio.on::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--br);
+      border-radius: 50%;
+      display: block;
+    }
+
+    .ship-label {
+      font-size: 12px;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .ship-sub {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 1px;
+    }
+
+    .ship-price {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .payment-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pay-tab {
+      flex: 1;
+      padding: 9px;
+      border: 0.5px solid var(--bord);
+      border-radius: 7px;
+      font-size: 11px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text3);
+    }
+
+    .pay-tab.active {
+      border-color: var(--br);
+      color: var(--br);
+      background: #FFF8F5;
+    }
+
+    .card-icons {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card-icon {
+      background: #F0EBE3;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 10px;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .order-summary {
+      background: #fff;
+      border: 0.5px solid var(--bord);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .order-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .order-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .oi-img {
+      width: 52px;
+      height: 52px;
+      background: #F5F0EB;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--brl);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .oi-qty {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      background: var(--br);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .oi-info {
+      flex: 1;
+    }
+
+    .oi-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .oi-var {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .oi-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .summary-rows {
+      border-top: 0.5px solid var(--bord);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 8px;
+    }
+
+    .summary-row.total {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      border-top: 0.5px solid var(--bord);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .promo-input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .promo-btn {
+      background: var(--dark2);
+      color: var(--brlx);
+      font-size: 11px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ══════════════════ AUTH ══════════════════ */
+    .auth-layout {
+      display: flex;
+      min-height: calc(100vh - 58px);
+    }
+
+    .auth-left-panel {
+      width: 42%;
+      background: var(--dark2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px;
+    }
+
+    .auth-panel-logo {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FAF7F4;
+      margin-bottom: 32px;
+    }
+
+    .auth-panel-logo span {
+      color: var(--brl);
+    }
+
+    .auth-panel-title {
+      font-size: 28px;
+      font-weight: 400;
+      color: #FAF7F4;
+      line-height: 1.25;
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .auth-panel-title em {
+      font-style: italic;
+      color: var(--brlx);
+    }
+
+    .auth-panel-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .auth-feature {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .auth-feature-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(198, 162, 126, 0.15);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brl);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .auth-feature-text {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.5;
+    }
+
+    .auth-right-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .auth-form-box {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .auth-tab-row {
+      display: flex;
+      gap: 0;
+      margin-bottom: 24px;
+      border-bottom: 0.5px solid var(--bord);
+    }
+
+    .auth-tab {
+      font-size: 13px;
+      padding: 0 0 12px;
+      margin-right: 24px;
+      cursor: pointer;
+      color: var(--text3);
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab.active {
+      color: var(--br);
+      border-bottom-color: var(--br);
+    }
+
+    .auth-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .auth-sub {
+      font-size: 12px;
+      color: var(--text3);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .auth-field {
+      margin-bottom: 14px;
+    }
+
+    .auth-field label {
+      font-size: 11px;
+      color: var(--text3);
+      display: block;
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text);
+      background: #FAFAF9;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--brl);
+    }
+
+    .auth-input-wrap {
+      position: relative;
+    }
+
+    .auth-input-wrap input {
+      padding-right: 36px;
+    }
+
+    .auth-eye {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text3);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .auth-forgot {
+      font-size: 11px;
+      color: var(--br);
+      text-align: right;
+      margin-top: -8px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--br);
+      color: #FFF8F3;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      font-family: inherit;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .auth-divider span {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--bord);
+    }
+
+    .social-btn {
+      width: 100%;
+      padding: 10px;
+      border: 0.5px solid var(--bord);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text2);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    .auth-terms {
+      font-size: 10px;
+      color: var(--text3);
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .auth-terms a {
+      color: var(--br);
+      cursor: pointer;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .checkbox-row input[type=checkbox] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--br);
+    }
+
+    .checkbox-row label {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    /* ══════════════════ FOOTER ══════════════════ */
+    .site-footer {
+      background: var(--dark);
+      padding: 40px 24px 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 28px;
+    }
+
+    .f-logo {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brlx);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .f-tagline {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .f-nl {
+      display: flex;
+    }
+
+    .f-nl input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 0.5px solid rgba(198, 162, 126, 0.3);
+      border-right: none;
+      border-radius: 4px 0 0 4px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--brlx);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .f-nl input::placeholder {
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    .f-nl button {
+      background: var(--br);
+      border: none;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 0 4px 4px 0;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .f-col-title {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brl);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .f-link {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.38);
+      margin-bottom: 9px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .f-link:hover {
+      color: var(--brlx);
+    }
+
+    .f-bottom {
+      border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .f-copy {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .f-social {
+      display: flex;
+      gap: 10px;
+    }
+
+    .f-sicon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(198, 162, 126, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brl);
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+
+  <div class="page">
+
+    <!-- ═══ NAV ═══ -->
+    <nav class="navbar">
+      <div class="nav-logo" onclick="showPage('home')">Nestro<span>.</span></div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showPage('home')">Home</button>
+        <button class="nav-tab" onclick="showPage('store')">Store</button>
+        <button class="nav-tab" onclick="showPage('about')">About</button>
+        <button class="nav-tab" onclick="showPage('contact')">Contact</button>
+        <button class="nav-tab" onclick="showPage('checkout')">Checkout</button>
+        <button class="nav-tab" onclick="showPage('auth')">Sign In</button>
+      </div>
+      <div class="nav-right">
+        <div class="nav-icon"><i class="ti ti-search" aria-label="Search"></i></div>
+        <div class="nav-icon cart-dot"><i class="ti ti-shopping-bag" aria-label="Cart"></i></div>
+        <div class="user-icon-wrap" onclick="showPage('profile')" title="My Profile">
+          <i class="ti ti-user" aria-label="Profile"></i>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════ HOME ═══════════════════════════ -->
+    <div id="page-home">
+      <div class="home-hero">
+        <div class="hero-slide active" id="hero-slide-0">
+          <div class="hero-slide-bg"><img
+              src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=1400&q=80"
+              alt="Modern living room" /></div>
+          <div class="home-hero-content">
+            <div class="hero-eyebrow">Summer Collection 2026</div>
+            <h1 class="hero-h1">Where Comfort<br>Meets <em>Craft</em></h1>
+            <p class="hero-p">Scandinavian-inspired furniture for modern living. Curated pieces that endure seasons.
+            </p>
+            <div class="hero-btns">
+              <button class="btn-primary" onclick="showPage('store')">Shop Collection <i class="ti ti-arrow-right"
+                  aria-hidden="true"></i></button>
+              <button class="btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(198,162,126,0.4);">View
+                Lookbook</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-slide" id="hero-slide-1">
+          <div class="hero-slide-bg"><img
+              src="https://images.unsplash.com/photo-1748679979601-dc9ec43d900d?auto=format&fit=crop&w=1400&q=80"
+              alt="Minimalist bedroom" /></div>
+          <div class="home-hero-content">
+            <div class="hero-eyebrow">Bedroom Edit</div>
+            <h1 class="hero-h1">Rest, <em>Reimagined</em></h1>
+            <p class="hero-p">Soft textures and calm tones for a bedroom that feels like a retreat.</p>
+            <div class="hero-btns">
+              <button class="btn-primary" onclick="showPage('store')">Shop Bedroom <i class="ti ti-arrow-right"
+                  aria-hidden="true"></i></button>
+              <button class="btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(198,162,126,0.4);">View
+                Lookbook</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-slide" id="hero-slide-2">
+          <div class="hero-slide-bg"><img
+              src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=1400&q=80"
+              alt="Wooden dining table" /></div>
+          <div class="home-hero-content">
+            <div class="hero-eyebrow">New Arrivals</div>
+            <h1 class="hero-h1">Gather Around <em>Good Wood</em></h1>
+            <p class="hero-p">Solid-wood dining sets built for long dinners and longer conversations.</p>
+            <div class="hero-btns">
+              <button class="btn-primary" onclick="showPage('store')">Shop Dining <i class="ti ti-arrow-right"
+                  aria-hidden="true"></i></button>
+              <button class="btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(198,162,126,0.4);">View
+                Lookbook</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-arrow prev" onclick="heroSlide(-1)"><i class="ti ti-chevron-left"></i></div>
+        <div class="hero-arrow next" onclick="heroSlide(1)"><i class="ti ti-chevron-right"></i></div>
+        <div class="hero-dots">
+          <div class="hero-dot active" onclick="heroGoTo(0)"></div>
+          <div class="hero-dot" onclick="heroGoTo(1)"></div>
+          <div class="hero-dot" onclick="heroGoTo(2)"></div>
+        </div>
+      </div>
+
+      <div class="home-section" style="padding-top:8px;">
+        <div class="home-section-header">
+          <div>
+            <div class="section-tag">Browse</div>
+            <h2 class="section-title" style="font-size:18px;">Shop by Category</h2>
+          </div>
+        </div>
+        <div class="cat-strip">
+          <div class="cat-card" onclick="showPage('store')">
+            <div class="cat-circle"><img
+                src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=200&h=200&q=80"
+                alt="Sofas" /></div>
+            <div class="cat-name">Sofas</div>
+            <div class="cat-count">42 pieces</div>
+          </div>
+          <div class="cat-card" onclick="showPage('store')">
+            <div class="cat-circle"><img
+                src="https://images.unsplash.com/photo-1748679979601-dc9ec43d900d?auto=format&fit=crop&w=200&h=200&q=80"
+                alt="Bedroom" /></div>
+            <div class="cat-name">Bedroom</div>
+            <div class="cat-count">31 pieces</div>
+          </div>
+          <div class="cat-card" onclick="showPage('store')">
+            <div class="cat-circle"><img
+                src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=200&h=200&q=80"
+                alt="Tables" /></div>
+            <div class="cat-name">Tables</div>
+            <div class="cat-count">28 pieces</div>
+          </div>
+          <div class="cat-card" onclick="showPage('store')">
+            <div class="cat-circle"><img
+                src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&crop=entropy&w=200&h=260&q=80"
+                alt="Chairs" /></div>
+            <div class="cat-name">Chairs</div>
+            <div class="cat-count">56 pieces</div>
+          </div>
+          <div class="cat-card" onclick="showPage('store')">
+            <div class="cat-circle"><img
+                src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=200&h=200&q=80"
+                alt="Storage" /></div>
+            <div class="cat-name">Storage</div>
+            <div class="cat-count">19 pieces</div>
+          </div>
+          <div class="cat-card" onclick="showPage('store')">
+            <div class="cat-circle"><img
+                src="https://images.unsplash.com/photo-1748679979601-dc9ec43d900d?auto=format&fit=crop&crop=entropy&w=200&h=260&q=80"
+                alt="Lighting" /></div>
+            <div class="cat-name">Lighting</div>
+            <div class="cat-count">37 pieces</div>
+          </div>
+          <div class="cat-card" onclick="showPage('store')">
+            <div class="cat-circle"><img
+                src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&crop=entropy&w=200&h=260&q=80"
+                alt="Décor" /></div>
+            <div class="cat-name">Décor</div>
+            <div class="cat-count">64 pieces</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="home-section-header">
+          <div>
+            <div class="section-tag">Handpicked for you</div>
+            <h2 class="section-title" style="font-size:18px;">Best Sellers</h2>
+          </div>
+          <span class="see-all" onclick="showPage('store')">View all</span>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card" onclick="showProductView('Ember Velvet 3-Seater','Sofas','89000','108000','SALE')">
+            <div class="feat-img">
+              <img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=500&q=80" alt="Ember Velvet 3-Seater" />
+              <div class="feat-badge">SALE</div>
+            </div>
+            <div class="feat-body">
+              <div class="feat-cat">Sofas</div>
+              <div class="feat-name">Ember Velvet 3-Seater</div>
+              <div class="feat-row"><span class="feat-stars">★★★★★</span><span class="feat-price">₹89,000</span></div>
+            </div>
+          </div>
+          <div class="feat-card" onclick="showProductView('Nordic Oak Bookcase','Storage','42500','','')">
+            <div class="feat-img">
+              <img src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=500&q=80" alt="Nordic Oak Bookcase" />
+            </div>
+            <div class="feat-body">
+              <div class="feat-cat">Storage</div>
+              <div class="feat-name">Nordic Oak Bookcase</div>
+              <div class="feat-row"><span class="feat-stars">★★★★</span><span class="feat-price">₹42,500</span></div>
+            </div>
+          </div>
+          <div class="feat-card" onclick="showProductView('Travertine Side Table','Tables','28000','','')">
+            <div class="feat-img">
+              <img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=500&q=80" alt="Travertine Side Table" />
+            </div>
+            <div class="feat-body">
+              <div class="feat-cat">Tables</div>
+              <div class="feat-name">Travertine Side Table</div>
+              <div class="feat-row"><span class="feat-stars">★★★★★</span><span class="feat-price">₹28,000</span></div>
+            </div>
+          </div>
+          <div class="feat-card" onclick="showProductView('Aura Bouclé Armchair','Chairs','54000','','HOT')">
+            <div class="feat-img">
+              <img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&crop=entropy&w=500&q=80" alt="Aura Bouclé Armchair" />
+              <div class="feat-badge" style="background:#2C2016;color:#D6BFA7;">HOT</div>
+            </div>
+            <div class="feat-body">
+              <div class="feat-cat">Chairs</div>
+              <div class="feat-name">Aura Bouclé Armchair</div>
+              <div class="feat-row"><span class="feat-stars">★★★★★</span><span class="feat-price">₹54,000</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="home-section-header">
+          <div>
+            <div class="section-tag">New arrivals</div>
+            <h2 class="section-title" style="font-size:18px;">Just Landed</h2>
+          </div>
+          <span class="see-all" onclick="showPage('store')">View all</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:14px;">
+          <div
+            style="background:var(--dark2);border-radius:12px;padding:28px 28px 0;overflow:hidden;position:relative;">
+            <div
+              style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--brl);margin-bottom:10px;">
+              Featured</div>
+            <div style="font-size:18px;color:#FAF7F4;font-weight:400;margin-bottom:6px;line-height:1.3;">
+              Scandinavian<br>Dining Set</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:18px;">Ash wood + linen chairs. Set of
+              4.</div>
+            <div style="font-size:16px;color:var(--brlx);font-weight:500;margin-bottom:20px;">₹1,24,000</div>
+            <button class="btn-primary" style="font-size:10px;padding:9px 18px;" onclick="showPage('store')">View in
+              Store</button>
+            <div style="margin-top:16px;border-radius:8px;overflow:hidden;height:100px;"><img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=700&q=80" alt="Scandinavian Dining Set" style="width:100%;height:100%;object-fit:cover;" /></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="feat-card" style="flex:1"
+              onclick="showProductView('Linen Wardrobe','Bedroom','118000','','NEW')">
+              <div class="feat-img" style="height:120px;">
+                <img src="https://images.unsplash.com/photo-1748679979601-dc9ec43d900d?auto=format&fit=crop&w=500&q=80" alt="Linen Wardrobe" />
+              </div>
+              <div class="feat-body">
+                <div class="feat-cat">Bedroom</div>
+                <div class="feat-name">Linen Wardrobe</div>
+                <div class="feat-row"><span class="feat-stars">★★★★★</span><span class="feat-price">₹1,18,000</span>
+                </div>
+              </div>
+            </div>
+            <div class="feat-card" style="flex:1" onclick="showProductView('Walnut TV Console','Media','67000','','')">
+              <div class="feat-img" style="height:100px;background:#F0E8DC;">
+                <img src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=500&q=80" alt="Walnut TV Console" />
+              </div>
+              <div class="feat-body">
+                <div class="feat-cat">Media</div>
+                <div class="feat-name">Walnut TV Console</div>
+                <div class="feat-row"><span class="feat-stars">★★★★</span><span class="feat-price">₹67,000</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:#F5EDE4;border-radius:12px;padding:20px;border:0.5px solid #E8E0D5;">
+              <div
+                style="font-size:10px;letter-spacing:0.14em;color:var(--br);margin-bottom:8px;text-transform:uppercase;">
+                Offer</div>
+              <div style="font-size:14px;color:var(--text);font-weight:500;margin-bottom:6px;">First order 15% off</div>
+              <div style="font-size:11px;color:var(--text3);margin-bottom:12px;">Use code Nestro15 at checkout</div>
+              <button class="btn-primary" style="font-size:10px;padding:8px 16px;" onclick="showPage('store')">Shop
+                Now</button>
+            </div>
+            <div style="background:#fff;border:0.5px solid var(--bord);border-radius:12px;padding:20px;flex:1;">
+              <div
+                style="font-size:10px;letter-spacing:0.14em;color:var(--text3);margin-bottom:10px;text-transform:uppercase;">
+                Free delivery</div>
+              <div style="font-size:13px;color:var(--text);font-weight:500;margin-bottom:4px;">On orders above ₹50,000
+              </div>
+              <div style="font-size:11px;color:var(--text3);line-height:1.6;">White glove service. Assembly included.
+              </div>
+              <div style="margin-top:12px;font-size:22px;color:var(--br);"><i class="ti ti-truck-delivery"
+                  aria-hidden="true"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="home-section-header">
+          <div>
+            <div class="section-tag">Curated by space</div>
+            <h2 class="section-title" style="font-size:18px;">Shop by Room</h2>
+          </div>
+        </div>
+        <div class="room-grid">
+          <div class="room-tile" onclick="showPage('store')">
+            <img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=700&q=80"
+              alt="Living Room" />
+            <div class="room-tile-label">
+              <div class="room-tile-name">Living Room</div>
+              <div class="room-tile-count">98 pieces</div>
+            </div>
+          </div>
+          <div class="room-tile small" onclick="showPage('store')">
+            <img src="https://images.unsplash.com/photo-1748679979601-dc9ec43d900d?auto=format&fit=crop&w=500&q=80"
+              alt="Bedroom" />
+            <div class="room-tile-label">
+              <div class="room-tile-name">Bedroom</div>
+              <div class="room-tile-count">31 pieces</div>
+            </div>
+          </div>
+          <div class="room-tile small" onclick="showPage('store')">
+            <img src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=500&q=80"
+              alt="Study &amp; Storage" />
+            <div class="room-tile-label">
+              <div class="room-tile-name">Study &amp; Storage</div>
+              <div class="room-tile-count">19 pieces</div>
+            </div>
+          </div>
+          <div class="room-tile small" onclick="showPage('store')">
+            <img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=500&q=80"
+              alt="Dining Room" />
+            <div class="room-tile-label">
+              <div class="room-tile-name">Dining Room</div>
+              <div class="room-tile-count">28 pieces</div>
+            </div>
+          </div>
+          <div class="room-tile small" onclick="showPage('store')">
+            <img
+              src="https://images.unsplash.com/photo-1748679979601-dc9ec43d900d?auto=format&fit=crop&crop=entropy&w=500&q=80"
+              alt="Home Office" />
+            <div class="room-tile-label">
+              <div class="room-tile-name">Home Office</div>
+              <div class="room-tile-count">24 pieces</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="craft-section">
+        <div class="craft-copy">
+          <div class="hero-eyebrow">Our Craft</div>
+          <div class="craft-title">Built by artisans who<br><em style="font-style:italic;color:var(--brlx);">still
+              use their hands</em></div>
+          <div class="craft-desc">Every Nestro piece passes through a small workshop in Jodhpur before it reaches
+            your home — solid joinery, hand-finished grains, and fabrics tested for years of daily life, not just a
+            showroom photo.</div>
+          <div class="craft-stats">
+            <div>
+              <div class="craft-stat-num">12,000+</div>
+              <div class="craft-stat-label">Homes furnished</div>
+            </div>
+            <div>
+              <div class="craft-stat-num">18 yrs</div>
+              <div class="craft-stat-label">Of craftsmanship</div>
+            </div>
+            <div>
+              <div class="craft-stat-num">4.8/5</div>
+              <div class="craft-stat-label">Average rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="craft-imgwrap">
+          <img src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=800&q=80"
+            alt="Nestro craftsmanship" />
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="usp-strip">
+          <div class="usp-item">
+            <div class="usp-icon"><i class="ti ti-truck-delivery" aria-hidden="true"></i></div>
+            <div class="usp-title">Free Delivery</div>
+            <div class="usp-sub">On all orders above ₹50,000</div>
+          </div>
+          <div class="usp-item">
+            <div class="usp-icon"><i class="ti ti-refresh" aria-hidden="true"></i></div>
+            <div class="usp-title">30-Day Returns</div>
+            <div class="usp-sub">Hassle-free return policy</div>
+          </div>
+          <div class="usp-item">
+            <div class="usp-icon"><i class="ti ti-tools" aria-hidden="true"></i></div>
+            <div class="usp-title">Expert Assembly</div>
+            <div class="usp-sub">Professional setup at home</div>
+          </div>
+          <div class="usp-item">
+            <div class="usp-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+            <div class="usp-title">5-Year Warranty</div>
+            <div class="usp-sub">On all furniture items</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="section-tag">What our customers say</div>
+        <h2 class="section-title" style="font-size:18px;">Loved by 12,000+ homes</h2>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-text">"The Ember Velvet sofa is absolutely stunning. Delivery was flawless and the quality
+              is beyond what I expected."</div>
+            <div class="testi-author">
+              <div class="testi-avatar">PR</div>
+              <div>
+                <div class="testi-name">Priya Rao</div>
+                <div class="testi-loc">Mumbai</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-text">"Nestro transformed our living room. Every piece feels like it belongs — timeless
+              and beautifully crafted."</div>
+            <div class="testi-author">
+              <div class="testi-avatar">AS</div>
+              <div>
+                <div class="testi-name">Arjun Sharma</div>
+                <div class="testi-loc">Bangalore</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-text">"Premium quality at a fair price. The travertine side table is a conversation
+              starter every time."</div>
+            <div class="testi-author">
+              <div class="testi-avatar">NK</div>
+              <div>
+                <div class="testi-name">Neha Kapoor</div>
+                <div class="testi-loc">Delhi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-banner">
+        <div class="home-banner-left">
+          <div class="tag">Stay in the loop</div>
+          <h3>Design tips & new arrivals</h3>
+          <p>Join 8,000 subscribers who get exclusive first looks.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;">
+          <div class="newsletter-row">
+            <input class="nl-input" placeholder="Your email address" />
+            <button class="nl-btn">Subscribe</button>
+          </div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.28);">No spam. Unsubscribe anytime.</div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div>
+            <div class="f-logo">Nestro.</div>
+            <div class="f-tagline">Curated furniture for thoughtful homes. Crafted with intention, made to endure.</div>
+            <div class="f-nl"><input placeholder="Your email address" /><button>Subscribe</button></div>
+          </div>
+          <div>
+            <div class="f-col-title">Company</div><a class="f-link" onclick="showPage('about')">Our Story</a><a
+              class="f-link">Sustainability</a><a class="f-link" onclick="showPage('contact')">Showrooms</a><a
+              class="f-link">Careers</a>
+          </div>
+          <div>
+            <div class="f-col-title">Support</div><a class="f-link">Track Order</a><a class="f-link">Returns &amp;
+              Exchange</a><a class="f-link">Assembly Help</a><a class="f-link" onclick="showPage('contact')">Contact
+              Us</a>
+          </div>
+          <div>
+            <div class="f-col-title">Follow Us</div><a class="f-link">Instagram</a><a class="f-link">Pinterest</a><a
+              class="f-link">Houzz</a>
+            <div class="f-social" style="margin-top:14px;">
+              <div class="f-sicon"><i class="ti ti-brand-instagram"></i></div>
+              <div class="f-sicon"><i class="ti ti-brand-pinterest"></i></div>
+              <div class="f-sicon"><i class="ti ti-brand-youtube"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="f-bottom"><span class="f-copy">© 2026 Nestro. All rights reserved.</span><span
+            class="f-copy">Privacy · Terms · Sitemap</span></div>
+      </footer>
+    </div>
+
+    <!-- ═══════════════════════════ STORE ═══════════════════════════ -->
+    <div id="page-store" class="hidden">
+      <div class="store-hero">
+        <div class="store-hero-bg"></div>
+        <div class="store-hero-content">
+          <div class="store-hero-tag">New Collection — SS 2026</div>
+          <h1 class="store-hero-title">Modern Living<br><em>Collection</em></h1>
+          <p class="store-hero-desc">Timeless furniture crafted for elegant spaces. Designed with intention, built to
+            endure.</p>
+          <button class="btn-primary">Explore Collection <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="store-hero-visual" style="opacity:1;">
+          <div style="width:88%;height:78%;border-radius:14px;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=900&q=80"
+              alt="Modern living room collection" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="store-main">
+        <!-- Sidebar -->
+        <aside class="store-sidebar">
+          <div class="sb-title">Filters</div>
+          <div class="filter-group">
+            <div class="filter-label">Category</div>
+            <div class="filter-item">
+              <div class="filter-check on"></div><span class="filter-text">Sofas</span><span
+                class="filter-count">42</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Bedroom</span><span
+                class="filter-count">31</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Tables</span><span
+                class="filter-count">28</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Chairs</span><span
+                class="filter-count">56</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Storage</span><span
+                class="filter-count">19</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Lighting</span><span
+                class="filter-count">37</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Décor</span><span
+                class="filter-count">64</span>
+            </div>
+          </div>
+          <hr class="filter-divider" />
+          <div class="filter-group">
+            <div class="filter-label">Room Type</div>
+            <div class="filter-item">
+              <div class="filter-check on"></div><span class="filter-text">Living Room</span><span
+                class="filter-count">42</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Bedroom</span><span
+                class="filter-count">31</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Dining Room</span><span
+                class="filter-count">18</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Home Office</span><span
+                class="filter-count">24</span>
+            </div>
+          </div>
+          <hr class="filter-divider" />
+          <div class="filter-group">
+            <div class="filter-label">Price Range</div>
+            <div class="price-inputs"><input class="price-input" placeholder="₹8,000" /><span
+                class="price-sep">—</span><input class="price-input" placeholder="₹2,50,000" /></div>
+          </div>
+          <hr class="filter-divider" />
+          <div class="filter-group">
+            <div class="filter-label">Material</div>
+            <div class="filter-item">
+              <div class="filter-check on"></div><span class="filter-text">Solid Wood</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Velvet</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Linen</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Marble</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Leather</span>
+            </div>
+          </div>
+          <hr class="filter-divider" />
+          <div class="filter-group">
+            <div class="filter-label">Color</div>
+            <div class="color-swatches">
+              <div class="swatch on" style="background:#F5F0EB;border:1px solid #D6BFA7;" title="Ivory"></div>
+              <div class="swatch" style="background:#2C2016;" title="Ebony"></div>
+              <div class="swatch" style="background:#8B5E3C;" title="Walnut"></div>
+              <div class="swatch" style="background:#6B7B8D;" title="Slate"></div>
+              <div class="swatch" style="background:#C4A882;" title="Oak"></div>
+              <div class="swatch" style="background:#4A4A4A;" title="Charcoal"></div>
+            </div>
+          </div>
+          <hr class="filter-divider" />
+          <div class="filter-group">
+            <div class="filter-label">Availability</div>
+            <div class="filter-item">
+              <div class="filter-check on"></div><span class="filter-text">In Stock</span>
+            </div>
+            <div class="filter-item">
+              <div class="filter-check"></div><span class="filter-text">Made to Order</span>
+            </div>
+          </div>
+          <hr class="filter-divider" />
+          <div class="filter-group">
+            <div class="filter-label">Rating</div>
+            <div class="rating-row"><span class="st">★</span><span class="st">★</span><span class="st">★</span><span
+                class="st">★</span><span class="st">★</span><span style="font-size:11px;color:var(--text3);">&amp;
+                up</span></div>
+            <div class="rating-row"><span class="st">★</span><span class="st">★</span><span class="st">★</span><span
+                class="st">★</span><span class="st e">★</span><span style="font-size:11px;color:var(--text3);">&amp;
+                up</span></div>
+          </div>
+        </aside>
+
+        <!-- Products -->
+        <div class="store-content">
+          <div class="sort-bar">
+            <span class="result-count"><strong>128</strong> products found</span>
+            <div class="sort-right">
+              <div class="active-filter">Living Room <i class="ti ti-x" style="font-size:10px;"></i></div>
+              <div class="active-filter">Solid Wood <i class="ti ti-x" style="font-size:10px;"></i></div>
+              <select class="sort-select">
+                <option>Sort: Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid">
+            <!-- Card 1 -->
+            <div class="product-card"
+              onclick="showProductView('Ember Velvet 3-Seater','Sofas &amp; Sectionals','89000','108000','-18%')">
+              <div class="card-image-wrap">
+<img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=500&q=80" alt="Ember Velvet 3-Seater" />
+                <div class="card-wishlist"><i class="ti ti-heart"></i></div>
+                <div class="badge-discount">−18%</div>
+                <div class="quick-add">View Product</div>
+              </div>
+              <div class="card-body">
+                <div class="card-cat">Sofas &amp; Sectionals</div>
+                <div class="card-name">Ember Velvet 3-Seater</div>
+                <div class="card-meta">
+                  <div class="card-rating"><span class="r">★★★★★</span><span class="n">(48)</span></div>
+                  <div class="card-price"><span class="price-main">₹89,000</span><span
+                      class="price-old">₹1,08,000</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="product-card"
+              onclick="showProductView('Natura Dining Table','Dining','1,24,000','1,55,000','-20%')">
+              <div class="card-image-wrap">
+<img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=500&q=80" alt="Natura Dining Table" />
+                <div class="card-wishlist"><i class="ti ti-heart"></i></div>
+                <div class="badge-discount">−20%</div>
+                <div class="quick-add">View Product</div>
+              </div>
+              <div class="card-body">
+                <div class="card-cat">Dining</div>
+                <div class="card-name">Natura Dining Table</div>
+                <div class="card-meta">
+                  <div class="card-rating"><span class="r">★★★★★</span><span class="n">(62)</span></div>
+                  <div class="card-price"><span class="price-main">₹1,24,000</span><span
+                      class="price-old">₹1,55,000</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="product-card" onclick="showProductView('Terra Coffee Table','Tables','38000','','')">
+              <div class="card-image-wrap">
+<img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=500&q=80" alt="Terra Coffee Table" />
+                <div class="card-wishlist"><i class="ti ti-heart"></i></div>
+                <div class="badge-new">NEW</div>
+                <div class="quick-add">View Product</div>
+              </div>
+              <div class="card-body">
+                <div class="card-cat">Tables</div>
+                <div class="card-name">Terra Coffee Table</div>
+                <div class="card-meta">
+                  <div class="card-rating"><span class="r">★★★★★</span><span class="n">(29)</span></div>
+                  <div class="card-price"><span class="price-main">₹38,000</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="product-card"
+              onclick="showProductView('Aura Bouclé Armchair','Accent Chairs','54000','','BESTSELLER')">
+              <div class="card-image-wrap">
+<img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&crop=entropy&w=500&q=80" alt="Aura Bouclé Armchair" />
+                <div class="card-wishlist"><i class="ti ti-heart"></i></div>
+                <div class="badge-new">BESTSELLER</div>
+                <div class="quick-add">View Product</div>
+              </div>
+              <div class="card-body">
+                <div class="card-cat">Accent Chairs</div>
+                <div class="card-name">Aura Bouclé Armchair</div>
+                <div class="card-meta">
+                  <div class="card-rating"><span class="r">★★★★★</span><span class="n">(94)</span></div>
+                  <div class="card-price"><span class="price-main">₹54,000</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="product-card"
+              onclick="showProductView('Walnut Media Console','Media &amp; TV Units','67000','86000','-22%')">
+              <div class="card-image-wrap">
+<img src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=500&q=80" alt="Walnut Media Console" />
+                <div class="card-wishlist"><i class="ti ti-heart"></i></div>
+                <div class="badge-discount">−22%</div>
+                <div class="quick-add">View Product</div>
+              </div>
+              <div class="card-body">
+                <div class="card-cat">Media &amp; TV Units</div>
+                <div class="card-name">Walnut Media Console</div>
+                <div class="card-meta">
+                  <div class="card-rating"><span class="r">★★★★</span><span class="r"
+                      style="color:#E8E0D5;">★</span><span class="n">(37)</span></div>
+                  <div class="card-price"><span class="price-main">₹67,000</span><span class="price-old">₹86,000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="product-card" onclick="showProductView('Linen Wardrobe Cabinet','Bedroom','118000','','NEW')">
+              <div class="card-image-wrap">
+<img src="https://images.unsplash.com/photo-1748679979601-dc9ec43d900d?auto=format&fit=crop&w=500&q=80" alt="Linen Wardrobe Cabinet" />
+                <div class="card-wishlist"><i class="ti ti-heart"></i></div>
+                <div class="badge-new">NEW</div>
+                <div class="quick-add">View Product</div>
+              </div>
+              <div class="card-body">
+                <div class="card-cat">Bedroom</div>
+                <div class="card-name">Linen Wardrobe Cabinet</div>
+                <div class="card-meta">
+                  <div class="card-rating"><span class="r">★★★★★</span><span class="n">(19)</span></div>
+                  <div class="card-price"><span class="price-main">₹1,18,000</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="promo-banner">
+            <div>
+              <div class="promo-text">Limited Time Offer</div>
+              <div class="promo-title">Free White Glove Delivery on orders above ₹75,000</div>
+            </div>
+            <button class="promo-cta">Shop Now <i class="ti ti-arrow-right" style="font-size:12px;vertical-align:-1px;"
+                aria-hidden="true"></i></button>
+          </div>
+
+          <div class="pagination">
+            <div class="page-btn"><i class="ti ti-chevron-left"></i></div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">…</div>
+            <div class="page-btn">8</div>
+            <div class="page-btn"><i class="ti ti-chevron-right"></i></div>
+          </div>
+          <div class="load-more"><button class="load-more-btn">Load More Products</button></div>
+        </div>
+      </div>
+
+      <footer class="site-footer" style="margin-top:32px;">
+        <div class="footer-grid">
+          <div>
+            <div class="f-logo">Nestro.</div>
+            <div class="f-tagline">Curated furniture for thoughtful homes. Crafted with intention, made to endure.</div>
+            <div class="f-nl"><input placeholder="Your email address" /><button>Subscribe</button></div>
+          </div>
+          <div>
+            <div class="f-col-title">Company</div><a class="f-link">Our Story</a><a class="f-link">Sustainability</a><a
+              class="f-link">Showrooms</a><a class="f-link">Careers</a>
+          </div>
+          <div>
+            <div class="f-col-title">Support</div><a class="f-link">Track Order</a><a class="f-link">Returns &amp;
+              Exchange</a><a class="f-link">Assembly Help</a><a class="f-link">Contact Us</a>
+          </div>
+          <div>
+            <div class="f-col-title">Follow Us</div><a class="f-link">Instagram</a><a class="f-link">Pinterest</a><a
+              class="f-link">Houzz</a>
+            <div class="f-social" style="margin-top:14px;">
+              <div class="f-sicon"><i class="ti ti-brand-instagram"></i></div>
+              <div class="f-sicon"><i class="ti ti-brand-pinterest"></i></div>
+              <div class="f-sicon"><i class="ti ti-brand-youtube"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="f-bottom"><span class="f-copy">© 2026 Nestro. All rights reserved.</span><span
+            class="f-copy">Privacy · Terms · Sitemap</span></div>
+      </footer>
+    </div>
+
+    <!-- ═══════════════════════════ PRODUCT VIEW ═══════════════════════════ -->
+    <div id="page-product" class="hidden">
+      <div class="pv-back" onclick="goBackFromProduct()"><i class="ti ti-arrow-left"></i> Back</div>
+      <div class="pv-layout">
+        <div class="pv-gallery">
+          <div class="pv-main-img" id="pv-img">
+            <img id="pv-main-photo"
+              src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=800&q=80"
+              alt="Product" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="pv-badge" id="pv-badge">SALE</div>
+          </div>
+          <div class="pv-thumbs">
+            <div class="pv-thumb active"><img
+                src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=200&q=80"
+                alt="View 1" style="width:100%;height:100%;object-fit:cover;" /></div>
+            <div class="pv-thumb"><img
+                src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&crop=entropy&w=200&h=170&q=80"
+                alt="View 2" style="width:100%;height:100%;object-fit:cover;" /></div>
+            <div class="pv-thumb"><img
+                src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=200&q=80"
+                alt="View 3" style="width:100%;height:100%;object-fit:cover;" /></div>
+            <div class="pv-thumb"><img
+                src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=200&q=80"
+                alt="View 4" style="width:100%;height:100%;object-fit:cover;" /></div>
+          </div>
+        </div>
+        <div class="pv-info">
+          <div class="pv-cat" id="pv-cat">Sofas</div>
+          <h1 class="pv-name" id="pv-name">Ember Velvet 3-Seater</h1>
+          <div class="pv-rating-row">
+            <span class="pv-stars">★★★★★</span>
+            <span class="pv-rating-count">4.9 (48 reviews)</span>
+            <div class="pv-rating-divider"></div>
+            <span class="pv-in-stock"><i class="ti ti-check" style="font-size:11px;"></i> In Stock</span>
+          </div>
+          <div class="pv-price-row">
+            <span class="pv-price" id="pv-price">₹89,000</span>
+            <span class="pv-old-price" id="pv-old-price">₹1,08,000</span>
+            <span class="pv-savings" id="pv-savings">Save ₹19,000</span>
+          </div>
+
+          <div class="pv-label">Upholstery Color</div>
+          <div class="pv-colors">
+            <div class="pv-color sel" style="background:#8B5E3C;" title="Walnut Brown"></div>
+            <div class="pv-color" style="background:#2C2016;" title="Ebony"></div>
+            <div class="pv-color" style="background:#6B7B8D;" title="Slate Blue"></div>
+            <div class="pv-color" style="background:#D6BFA7;" title="Ivory Cream"></div>
+            <div class="pv-color" style="background:#4A4A4A;" title="Charcoal"></div>
+          </div>
+
+          <div class="pv-label">Configuration</div>
+          <div class="pv-sizes">
+            <div class="pv-size">2-Seater</div>
+            <div class="pv-size sel">3-Seater</div>
+            <div class="pv-size">L-Shape</div>
+            <div class="pv-size">Corner Sofa</div>
+          </div>
+
+          <div class="pv-label">Quantity</div>
+          <div class="pv-qty-row">
+            <div class="pv-qty">
+              <button class="pv-qty-btn" onclick="changeQty(-1)">−</button>
+              <div class="pv-qty-num" id="pv-qty">1</div>
+              <button class="pv-qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <span style="font-size:11px;color:var(--text3);">Max 5 per order</span>
+          </div>
+
+          <div class="pv-actions">
+            <button class="pv-add-cart" onclick="showPage('checkout')"><i class="ti ti-shopping-bag"></i> Add to
+              Cart</button>
+            <button class="pv-buy-now" onclick="showPage('checkout')">Buy Now</button>
+          </div>
+
+          <div class="pv-usp-row">
+            <div class="pv-usp"><i class="ti ti-truck-delivery"></i>
+              <div class="pv-usp-text">Free delivery on orders above ₹50,000</div>
+            </div>
+            <div class="pv-usp"><i class="ti ti-refresh"></i>
+              <div class="pv-usp-text">30-day hassle-free returns</div>
+            </div>
+            <div class="pv-usp"><i class="ti ti-tools"></i>
+              <div class="pv-usp-text">Free expert assembly included</div>
+            </div>
+            <div class="pv-usp"><i class="ti ti-shield-check"></i>
+              <div class="pv-usp-text">5-year manufacturer warranty</div>
+            </div>
+          </div>
+
+          <div class="pv-tabs">
+            <div class="pv-tab active" onclick="switchPvTab(this,'desc')">Description</div>
+            <div class="pv-tab" onclick="switchPvTab(this,'spec')">Specifications</div>
+            <div class="pv-tab" onclick="switchPvTab(this,'rev')">Reviews (48)</div>
+          </div>
+          <div id="pv-tab-desc" class="pv-tab-content">
+            Crafted from premium Italian velvet stretched over a solid beechwood frame, this sofa brings warmth and
+            sophistication to any living space. The high-density foam cushions ensure lasting comfort, while the
+            hand-stitched seams reflect artisanal attention to detail. Available in five curated colorways to match your
+            interior vision.
+          </div>
+          <div id="pv-tab-spec" class="pv-tab-content hidden">
+            <div class="pv-spec-row"><span class="pv-spec-key">Dimensions</span><span class="pv-spec-val">215 × 86 × 78
+                cm (W×D×H)</span></div>
+            <div class="pv-spec-row"><span class="pv-spec-key">Frame Material</span><span class="pv-spec-val">Solid
+                Beechwood</span></div>
+            <div class="pv-spec-row"><span class="pv-spec-key">Upholstery</span><span class="pv-spec-val">Italian
+                Velvet</span></div>
+            <div class="pv-spec-row"><span class="pv-spec-key">Cushion Fill</span><span class="pv-spec-val">High-density
+                Foam + Feather</span></div>
+            <div class="pv-spec-row"><span class="pv-spec-key">Leg Material</span><span class="pv-spec-val">Solid
+                Walnut</span></div>
+            <div class="pv-spec-row"><span class="pv-spec-key">Weight</span><span class="pv-spec-val">68 kg</span></div>
+            <div class="pv-spec-row"><span class="pv-spec-key">Assembly Required</span><span class="pv-spec-val">Yes
+                (included free)</span></div>
+            <div class="pv-spec-row"><span class="pv-spec-key">Warranty</span><span class="pv-spec-val">5 Years</span>
+            </div>
+          </div>
+          <div id="pv-tab-rev" class="pv-tab-content hidden">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="padding:14px;background:var(--bg2);border-radius:8px;border:0.5px solid var(--bord);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span
+                    style="font-size:12px;font-weight:500;">Priya R.</span><span
+                    style="font-size:11px;color:var(--brl);">★★★★★</span></div>
+                <div style="font-size:11px;color:var(--text2);line-height:1.6;font-style:italic;">"Absolutely stunning.
+                  The colour is richer in person and it arrived perfectly assembled. Worth every rupee."</div>
+                <div style="font-size:10px;color:var(--text3);margin-top:6px;">Mumbai · Verified Purchase</div>
+              </div>
+              <div style="padding:14px;background:var(--bg2);border-radius:8px;border:0.5px solid var(--bord);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span
+                    style="font-size:12px;font-weight:500;">Arjun S.</span><span
+                    style="font-size:11px;color:var(--brl);">★★★★★</span></div>
+                <div style="font-size:11px;color:var(--text2);line-height:1.6;font-style:italic;">"Delivery team was
+                  professional, setup was quick. The sofa is genuinely premium quality — our living room is
+                  transformed."</div>
+                <div style="font-size:10px;color:var(--text3);margin-top:6px;">Bangalore · Verified Purchase</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div style="padding:0 24px 40px;">
+        <div class="home-section-header" style="margin-bottom:18px;">
+          <div>
+            <div class="section-tag">You might also like</div>
+            <h2 class="section-title" style="font-size:18px;">Related Products</h2>
+          </div>
+          <span class="see-all" onclick="showPage('store')">View all</span>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card" onclick="showProductView('Nordic Oak Bookcase','Storage','42500','','')">
+<div class="feat-img"><img src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=500&q=80" alt="Nordic Oak Bookcase" /></div>
+            <div class="feat-body">
+              <div class="feat-cat">Storage</div>
+              <div class="feat-name">Nordic Oak Bookcase</div>
+              <div class="feat-row"><span class="feat-stars">★★★★</span><span class="feat-price">₹42,500</span></div>
+            </div>
+          </div>
+          <div class="feat-card" onclick="showProductView('Terra Coffee Table','Tables','38000','','NEW')">
+<div class="feat-img"><img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=500&q=80" alt="Terra Coffee Table" /></div>
+            <div class="feat-body">
+              <div class="feat-cat">Tables</div>
+              <div class="feat-name">Terra Coffee Table</div>
+              <div class="feat-row"><span class="feat-stars">★★★★★</span><span class="feat-price">₹38,000</span></div>
+            </div>
+          </div>
+          <div class="feat-card" onclick="showProductView('Aura Bouclé Armchair','Chairs','54000','','BESTSELLER')">
+<div class="feat-img"><img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&crop=entropy&w=500&q=80" alt="Aura Bouclé Armchair" /></div>
+            <div class="feat-body">
+              <div class="feat-cat">Chairs</div>
+              <div class="feat-name">Aura Bouclé Armchair</div>
+              <div class="feat-row"><span class="feat-stars">★★★★★</span><span class="feat-price">₹54,000</span></div>
+            </div>
+          </div>
+          <div class="feat-card" onclick="showProductView('Travertine Side Table','Tables','28000','','')">
+<div class="feat-img"><img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=500&q=80" alt="Travertine Side Table" /></div>
+            <div class="feat-body">
+              <div class="feat-cat">Tables</div>
+              <div class="feat-name">Travertine Side Table</div>
+              <div class="feat-row"><span class="feat-stars">★★★★★</span><span class="feat-price">₹28,000</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ PROFILE ═══════════════════════════ -->
+    <div id="page-profile" class="hidden">
+      <div class="profile-layout">
+        <div class="profile-sidebar">
+          <div class="profile-card">
+            <div class="profile-avatar">RK</div>
+            <div class="profile-name">Rahul Khanna</div>
+            <div class="profile-email">rahul@email.com</div>
+            <div class="profile-badge">Gold Member</div>
+          </div>
+          <div style="background:#fff;border:0.5px solid var(--bord);border-radius:12px;padding:12px;">
+            <div class="prof-nav-item active" onclick="switchProfTab('orders',this)"><i class="ti ti-package"></i> My
+              Orders</div>
+            <div class="prof-nav-item" onclick="switchProfTab('profile',this)"><i class="ti ti-user"></i> Personal Info
+            </div>
+            <div class="prof-nav-item" onclick="switchProfTab('address',this)"><i class="ti ti-map-pin"></i> Addresses
+            </div>
+            <div class="prof-nav-item" onclick="switchProfTab('settings',this)"><i class="ti ti-settings"></i> Settings
+            </div>
+            <div class="prof-nav-item" onclick="showPage('auth')"><i class="ti ti-logout"></i> Sign Out</div>
+          </div>
+        </div>
+        <div class="profile-main">
+          <div class="prof-section">
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-num">7</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">₹4.2L</div>
+                <div class="stat-label">Spent</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">420</div>
+                <div class="stat-label">Points</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders Tab -->
+          <div id="prof-tab-orders" class="prof-section">
+            <div class="prof-sec-title">Recent Orders</div>
+            <div class="order-row">
+              <div class="order-thumb"><i class="ti ti-sofa"></i></div>
+              <div class="order-info">
+                <div class="order-name">Ember Velvet 3-Seater</div>
+                <div class="order-meta">Order #MN-2847 · May 3, 2026</div>
+              </div><span class="order-status status-delivered">Delivered</span>
+              <div class="order-price">₹89,000</div>
+            </div>
+            <div class="order-row">
+              <div class="order-thumb"><i class="ti ti-table"></i></div>
+              <div class="order-info">
+                <div class="order-name">Travertine Side Table</div>
+                <div class="order-meta">Order #MN-2641 · Apr 18, 2026</div>
+              </div><span class="order-status status-transit">In Transit</span>
+              <div class="order-price">₹28,000</div>
+            </div>
+            <div class="order-row">
+              <div class="order-thumb"><i class="ti ti-armchair"></i></div>
+              <div class="order-info">
+                <div class="order-name">Aura Bouclé Armchair</div>
+                <div class="order-meta">Order #MN-2519 · Mar 29, 2026</div>
+              </div><span class="order-status status-delivered">Delivered</span>
+              <div class="order-price">₹54,000</div>
+            </div>
+          </div>
+
+          <!-- Personal Info Tab -->
+          <div id="prof-tab-profile" class="prof-section hidden">
+            <div class="prof-sec-title">Personal Information</div>
+            <div class="form-grid">
+              <div class="form-field"><label>First Name</label><input value="Rahul" /></div>
+              <div class="form-field"><label>Last Name</label><input value="Khanna" /></div>
+              <div class="form-field"><label>Email</label><input value="rahul@email.com" /></div>
+              <div class="form-field"><label>Phone</label><input value="+91 98765 43210" /></div>
+              <div class="form-field"><label>Date of Birth</label><input type="date" value="1990-06-15" /></div>
+              <div class="form-field"><label>Gender</label><select>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Prefer not to say</option>
+                </select></div>
+            </div>
+            <button class="btn-primary" style="margin-top:8px;">Save Changes</button>
+          </div>
+
+          <!-- Address Tab -->
+          <div id="prof-tab-address" class="prof-section hidden">
+            <div class="prof-sec-title">Saved Addresses</div>
+            <div class="address-grid">
+              <div class="addr-card">
+                <div class="addr-default">Default</div>
+                <div class="addr-name">Home</div>
+                <div class="addr-text">42, Malviya Nagar<br>Jaipur, Rajasthan 302017<br>India</div>
+              </div>
+              <div class="addr-card">
+                <div class="addr-name">Office</div>
+                <div class="addr-text">Plot 8, Tech Park<br>Sector 18, Gurugram<br>Haryana 122015</div>
+              </div>
+            </div>
+            <button class="btn-outline" style="margin-top:16px;"><i class="ti ti-plus"></i> Add New Address</button>
+          </div>
+
+          <!-- Settings Tab -->
+          <div id="prof-tab-settings" class="prof-section hidden">
+            <div class="prof-sec-title">Account Settings</div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div
+                style="display:flex;justify-content:space-between;align-items:center;padding:12px;border:0.5px solid var(--bord);border-radius:8px;">
+                <div>
+                  <div style="font-size:12px;font-weight:500;">Email Notifications</div>
+                  <div style="font-size:10px;color:var(--text3);margin-top:2px;">Order updates & offers</div>
+                </div>
+                <div
+                  style="width:40px;height:22px;background:var(--br);border-radius:11px;position:relative;cursor:pointer;">
+                  <div
+                    style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;">
+                  </div>
+                </div>
+              </div>
+              <div
+                style="display:flex;justify-content:space-between;align-items:center;padding:12px;border:0.5px solid var(--bord);border-radius:8px;">
+                <div>
+                  <div style="font-size:12px;font-weight:500;">SMS Alerts</div>
+                  <div style="font-size:10px;color:var(--text3);margin-top:2px;">Delivery & order updates via SMS</div>
+                </div>
+                <div
+                  style="width:40px;height:22px;background:#E8E0D5;border-radius:11px;position:relative;cursor:pointer;">
+                  <div
+                    style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;left:2px;top:2px;">
+                  </div>
+                </div>
+              </div>
+              <div style="padding:12px;border:0.5px solid var(--bord);border-radius:8px;">
+                <div style="font-size:12px;font-weight:500;margin-bottom:8px;">Change Password</div>
+                <div class="form-grid" style="margin-bottom:8px;">
+                  <div class="form-field"><label>Current Password</label><input type="password"
+                      placeholder="••••••••" /></div>
+                  <div class="form-field"><label>New Password</label><input type="password" placeholder="••••••••" />
+                  </div>
+                </div>
+                <button class="btn-primary" style="font-size:10px;padding:9px 16px;">Update Password</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+    <div id="page-about" class="hidden">
+      <div class="about-hero">
+        <div>
+          <h1>Furniture crafted with <em>purpose</em></h1>
+          <p>Founded in 2018, Nestro was born from a belief that beautiful furniture shouldn't be a luxury. We work
+            directly with master craftsmen across India and Scandinavia to bring you pieces that are honest in material,
+            thoughtful in design, and built to outlast trends.</p>
+        </div>
+        <div class="about-visual" style="border-radius:14px;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1593071045469-a45708d54b3d?auto=format&fit=crop&w=700&q=80"
+            alt="Nestro workshop" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+      </div>
+      <div class="about-section">
+        <div class="milestones">
+          <div class="milestone">
+            <div class="milestone-num">12K+</div>
+            <div class="milestone-label">Homes transformed</div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-num">280+</div>
+            <div class="milestone-label">Curated products</div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-num">8</div>
+            <div class="milestone-label">Showrooms across India</div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-num">4.9★</div>
+            <div class="milestone-label">Average rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-section">
+        <div class="section-tag">What drives us</div>
+        <h2 class="section-title">Our Values</h2>
+        <div class="value-cards">
+          <div class="value-card">
+            <div class="value-icon"><i class="ti ti-leaf"></i></div>
+            <div class="value-title">Sustainable Craft</div>
+            <div class="value-text">We source responsibly — FSC-certified woods, natural fibres, and local artisans.
+              Furniture that's good for your home and the planet.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon"><i class="ti ti-diamond"></i></div>
+            <div class="value-title">Uncompromising Quality</div>
+            <div class="value-text">Every piece passes a 23-point quality check before it reaches your home. We back it
+              with a 5-year warranty.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon"><i class="ti ti-heart"></i></div>
+            <div class="value-title">Design with Soul</div>
+            <div class="value-text">We don't chase trends. We design furniture that ages gracefully and belongs in every
+              chapter of your life.</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-section">
+        <div class="section-tag">The people behind Nestro</div>
+        <h2 class="section-title">Our Team</h2>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-img">AK</div>
+            <div class="team-body">
+              <div class="team-name">Aarav Kumar</div>
+              <div class="team-role">Founder & CEO</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img">SM</div>
+            <div class="team-body">
+              <div class="team-name">Sanya Mehta</div>
+              <div class="team-role">Head of Design</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img">VR</div>
+            <div class="team-body">
+              <div class="team-name">Vikram Rao</div>
+              <div class="team-role">Chief Craftsman</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img">PJ</div>
+            <div class="team-body">
+              <div class="team-name">Preet Joshi</div>
+              <div class="team-role">Customer Experience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div>
+            <div class="f-logo">Nestro.</div>
+            <div class="f-tagline">Curated furniture for thoughtful homes. Crafted with intention, made to endure.</div>
+            <div class="f-nl"><input placeholder="Your email address" /><button>Subscribe</button></div>
+          </div>
+          <div>
+            <div class="f-col-title">Company</div><a class="f-link">Our Story</a><a class="f-link">Sustainability</a><a
+              class="f-link">Careers</a>
+          </div>
+          <div>
+            <div class="f-col-title">Support</div><a class="f-link">Track Order</a><a class="f-link">Returns</a><a
+              class="f-link" onclick="showPage('contact')">Contact Us</a>
+          </div>
+          <div>
+            <div class="f-col-title">Follow Us</div>
+            <div class="f-social" style="margin-top:4px;">
+              <div class="f-sicon"><i class="ti ti-brand-instagram"></i></div>
+              <div class="f-sicon"><i class="ti ti-brand-pinterest"></i></div>
+              <div class="f-sicon"><i class="ti ti-brand-youtube"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="f-bottom"><span class="f-copy">© 2026 Nestro.</span><span class="f-copy">Privacy · Terms</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
+    <div id="page-contact" class="hidden">
+      <div style="padding:28px 24px 8px;">
+        <div class="section-tag">Get in touch</div>
+        <h1 class="section-title">We'd love to hear from you</h1>
+        <div class="section-sub">Whether it's a question, a custom order, or just a love note — we're here.</div>
+      </div>
+      <div class="contact-layout">
+        <div>
+          <div class="contact-info-card">
+            <div class="contact-info-row">
+              <div class="contact-icon"><i class="ti ti-phone"></i></div>
+              <div>
+                <div class="contact-info-label">Phone</div>
+                <div class="contact-info-val">+91 98765 43210</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <div class="contact-icon"><i class="ti ti-mail"></i></div>
+              <div>
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-val">hello@Nestro.in</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <div class="contact-icon"><i class="ti ti-clock"></i></div>
+              <div>
+                <div class="contact-info-label">Hours</div>
+                <div class="contact-info-val">Mon – Sat, 10am – 7pm IST</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <div class="contact-icon"><i class="ti ti-map-pin"></i></div>
+              <div>
+                <div class="contact-info-label">Flagship Showroom</div>
+                <div class="contact-info-val">MI Road, Jaipur, Rajasthan</div>
+              </div>
+            </div>
+          </div>
+          <div class="map-placeholder"><i class="ti ti-map-2" style="font-size:22px;margin-right:10px;"></i> View on
+            Google Maps</div>
+          <div style="margin-top:16px;">
+            <div class="section-tag">Showrooms</div>
+            <div class="showroom-grid">
+              <div class="showroom-card">
+                <div class="showroom-city">Jaipur</div>
+                <div class="showroom-addr">MI Road, near Ajmeri Gate</div>
+                <div class="showroom-hours">10am – 7pm</div>
+              </div>
+              <div class="showroom-card">
+                <div class="showroom-city">Mumbai</div>
+                <div class="showroom-addr">Bandra West, Linking Road</div>
+                <div class="showroom-hours">11am – 8pm</div>
+              </div>
+              <div class="showroom-card">
+                <div class="showroom-city">Bangalore</div>
+                <div class="showroom-addr">Indiranagar, 100ft Road</div>
+                <div class="showroom-hours">10am – 7pm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-card">
+          <div class="contact-form-title">Send us a message</div>
+          <div class="contact-form-sub">We typically respond within 24 hours.</div>
+          <div class="form-row">
+            <div class="cf"><label>First Name</label><input placeholder="Rahul" /></div>
+            <div class="cf"><label>Last Name</label><input placeholder="Khanna" /></div>
+          </div>
+          <div class="cf cf-full"><label>Email</label><input type="email" placeholder="rahul@email.com" /></div>
+          <div class="cf cf-full"><label>Subject</label><select>
+              <option>General Enquiry</option>
+              <option>Product Information</option>
+              <option>Order Support</option>
+              <option>Custom Order</option>
+              <option>Return & Refund</option>
+            </select></div>
+          <div class="cf cf-full"><label>Message</label><textarea rows="5"
+              placeholder="Tell us how we can help…"></textarea></div>
+          <button class="btn-primary" style="width:100%;justify-content:center;">Send Message <i
+              class="ti ti-send"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ CHECKOUT ═══════════════════════════ -->
+    <div id="page-checkout" class="hidden">
+      <div class="checkout-layout">
+        <div class="checkout-left">
+          <div class="checkout-logo">Nestro<span>.</span></div>
+          <div class="checkout-steps">
+            <div class="step done">
+              <div class="step-num"><i class="ti ti-check" style="font-size:10px;"></i></div> Cart
+            </div>
+            <div class="step-sep"></div>
+            <div class="step active">
+              <div class="step-num">2</div> Delivery
+            </div>
+            <div class="step-sep"></div>
+            <div class="step">
+              <div class="step-num">3</div> Payment
+            </div>
+            <div class="step-sep"></div>
+            <div class="step">
+              <div class="step-num">4</div> Review
+            </div>
+          </div>
+          <div class="chk-section-title">Delivery Information</div>
+          <div class="chk-form-grid">
+            <div class="chk-field"><label>First Name</label><input placeholder="Rahul" /></div>
+            <div class="chk-field"><label>Last Name</label><input placeholder="Khanna" /></div>
+            <div class="chk-field chk-field-full"><label>Address</label><input placeholder="42, Malviya Nagar" /></div>
+            <div class="chk-field"><label>City</label><input placeholder="Jaipur" /></div>
+            <div class="chk-field"><label>PIN Code</label><input placeholder="302017" /></div>
+            <div class="chk-field"><label>State</label><select>
+                <option>Rajasthan</option>
+                <option>Maharashtra</option>
+                <option>Karnataka</option>
+                <option>Delhi</option>
+              </select></div>
+            <div class="chk-field"><label>Phone</label><input placeholder="+91 98765 43210" /></div>
+          </div>
+          <hr style="border:none;border-top:0.5px solid var(--bord);margin:20px 0;" />
+          <div class="chk-section-title">Shipping Method</div>
+          <div class="ship-option selected">
+            <div class="ship-radio on"></div>
+            <div>
+              <div class="ship-label">Standard Delivery</div>
+              <div class="ship-sub">5–7 business days + free assembly</div>
+            </div>
+            <div class="ship-price">Free</div>
+          </div>
+          <div class="ship-option">
+            <div class="ship-radio"></div>
+            <div>
+              <div class="ship-label">Express Delivery</div>
+              <div class="ship-sub">2–3 business days</div>
+            </div>
+            <div class="ship-price">₹1,500</div>
+          </div>
+          <hr style="border:none;border-top:0.5px solid var(--bord);margin:20px 0;" />
+          <div class="chk-section-title">Payment</div>
+          <div class="payment-tabs">
+            <div class="pay-tab active">Credit / Debit Card</div>
+            <div class="pay-tab">UPI</div>
+            <div class="pay-tab">Net Banking</div>
+            <div class="pay-tab">EMI</div>
+          </div>
+          <div class="card-icons">
+            <div class="card-icon">VISA</div>
+            <div class="card-icon">MC</div>
+            <div class="card-icon">AMEX</div>
+            <div class="card-icon">RuPay</div>
+          </div>
+          <div class="chk-form-grid">
+            <div class="chk-field chk-field-full"><label>Card Number</label><input placeholder="4242 4242 4242 4242" />
+            </div>
+            <div class="chk-field"><label>Expiry</label><input placeholder="MM / YY" /></div>
+            <div class="chk-field"><label>CVV</label><input placeholder="•••" /></div>
+          </div>
+          <button class="btn-primary"
+            style="width:100%;justify-content:center;padding:14px;font-size:13px;margin-top:16px;"
+            onclick="showPage('home')">Place Order <i class="ti ti-arrow-right"></i></button>
+        </div>
+        <div class="checkout-right">
+          <div class="order-summary">
+            <div class="prof-sec-title"
+              style="border-bottom:0.5px solid var(--bord);padding-bottom:12px;margin-bottom:14px;">Order Summary</div>
+            <div class="order-item">
+              <div class="oi-img"><i class="ti ti-sofa" style="font-size:22px;color:var(--brl);"></i>
+                <div class="oi-qty">1</div>
+              </div>
+              <div class="oi-info">
+                <div class="oi-name">Ember Velvet 3-Seater</div>
+                <div class="oi-var">Walnut Brown · 3-Seater</div>
+              </div>
+              <div class="oi-price">₹89,000</div>
+            </div>
+            <div class="order-item">
+              <div class="oi-img"><i class="ti ti-table" style="font-size:22px;color:var(--brl);"></i>
+                <div class="oi-qty">2</div>
+              </div>
+              <div class="oi-info">
+                <div class="oi-name">Travertine Side Table</div>
+                <div class="oi-var">Ivory · Standard</div>
+              </div>
+              <div class="oi-price">₹56,000</div>
+            </div>
+            <div class="summary-rows">
+              <div class="summary-row"><span>Subtotal</span><span>₹1,45,000</span></div>
+              <div class="summary-row"><span>Delivery</span><span style="color:#3B6D11;">Free</span></div>
+              <div class="summary-row"><span>Assembly</span><span style="color:#3B6D11;">Free</span></div>
+              <div class="summary-row"><span>Discount (Nestro15)</span><span style="color:#3B6D11;">−₹25,650</span>
+              </div>
+              <div class="summary-row total"><span>Total</span><span>₹1,19,350</span></div>
+            </div>
+          </div>
+          <div class="promo-row"><input class="promo-input" placeholder="Promo / gift code" value="Nestro15" /><button
+              class="promo-btn">Apply</button></div>
+          <div
+            style="background:#EAF3DE;border-radius:8px;padding:12px 14px;font-size:11px;color:#3B6D11;display:flex;gap:8px;align-items:center;">
+            <i class="ti ti-check" style="font-size:14px;"></i> Code applied. You save ₹25,650!</div>
+          <div style="margin-top:16px;background:#fff;border:0.5px solid var(--bord);border-radius:10px;padding:14px;">
+            <div style="font-size:11px;font-weight:500;color:var(--text);margin-bottom:10px;"><i
+                class="ti ti-shield-check" style="color:var(--br);margin-right:6px;"></i>Purchase Protection</div>
+            <div style="font-size:10px;color:var(--text3);line-height:1.6;">5-year warranty · 30-day returns · Free
+              assembly included · Tracked delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ AUTH ═══════════════════════════ -->
+    <div id="page-auth" class="hidden">
+      <div class="auth-layout">
+        <div class="auth-left-panel">
+          <div class="auth-panel-logo">Nestro<span>.</span></div>
+          <div style="text-align:center;margin-bottom:32px;">
+            <svg viewBox="0 0 160 140" width="160" height="140" fill="none">
+              <rect x="20" y="60" width="120" height="60" rx="10" fill="#C6A27E" opacity="0.15" />
+              <rect x="28" y="48" width="104" height="72" rx="12" fill="#C6A27E" opacity="0.2" />
+              <rect x="32" y="36" width="42" height="36" rx="8" fill="#D6BFA7" opacity="0.25" />
+              <rect x="86" y="36" width="42" height="36" rx="8" fill="#D6BFA7" opacity="0.25" />
+              <rect x="20" y="42" width="16" height="82" rx="6" fill="#8B5E3C" opacity="0.45" />
+              <rect x="124" y="42" width="16" height="82" rx="6" fill="#8B5E3C" opacity="0.45" />
+              <rect x="28" y="56" width="104" height="60" rx="8" fill="#C6A27E" opacity="0.28" />
+              <rect x="32" y="118" width="18" height="12" rx="3" fill="#8B5E3C" opacity="0.38" />
+              <rect x="110" y="118" width="18" height="12" rx="3" fill="#8B5E3C" opacity="0.38" />
+            </svg>
+          </div>
+          <div class="auth-panel-title">Your <em>Dream Home</em><br>Starts Here</div>
+          <div class="auth-panel-sub">Join 12,000 homeowners who've transformed their living spaces with Nestro.</div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon"><i class="ti ti-truck-delivery"></i></div>
+            <div class="auth-feature-text">Free delivery + white glove assembly on all orders</div>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon"><i class="ti ti-star"></i></div>
+            <div class="auth-feature-text">Earn reward points on every purchase</div>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon"><i class="ti ti-discount"></i></div>
+            <div class="auth-feature-text">Members-only prices &amp; early access</div>
+          </div>
+        </div>
+        <div class="auth-right-panel">
+          <div class="auth-form-box">
+            <div class="auth-tab-row">
+              <div class="auth-tab active" id="tab-signin">Sign in</div>
+              <div class="auth-tab" id="tab-signup">Create account</div>
+            </div>
+            <div id="form-signin">
+              <div class="auth-title">Welcome back</div>
+              <div class="auth-sub">Sign in to your Nestro account to continue.</div>
+              <div class="auth-field"><label>Email address</label><input type="email" placeholder="rahul@email.com" />
+              </div>
+              <div class="auth-field"><label>Password</label>
+                <div class="auth-input-wrap"><input type="password" placeholder="••••••••" /><i
+                    class="ti ti-eye auth-eye"></i></div>
+              </div>
+              <div class="auth-forgot">Forgot password?</div>
+              <button class="auth-btn" onclick="showPage('profile')">Sign in</button>
+              <div class="auth-divider"><span>or continue with</span></div>
+              <button class="social-btn"><i class="ti ti-brand-google"></i> Continue with Google</button>
+              <button class="social-btn"><i class="ti ti-brand-apple"></i> Continue with Apple</button>
+              <div class="auth-terms">Don't have an account? <a onclick="switchAuth('signup')">Create one free</a></div>
+            </div>
+            <div id="form-signup" class="hidden">
+              <div class="auth-title">Create account</div>
+              <div class="auth-sub">Join Nestro and start designing your dream home.</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="auth-field"><label>First name</label><input placeholder="Rahul" /></div>
+                <div class="auth-field"><label>Last name</label><input placeholder="Khanna" /></div>
+              </div>
+              <div class="auth-field"><label>Email address</label><input type="email" placeholder="rahul@email.com" />
+              </div>
+              <div class="auth-field"><label>Password</label>
+                <div class="auth-input-wrap"><input type="password" placeholder="Min. 8 characters" /><i
+                    class="ti ti-eye auth-eye"></i></div>
+              </div>
+              <div class="auth-field"><label>Phone number</label><input placeholder="+91 98765 43210" /></div>
+              <div class="checkbox-row"><input type="checkbox" id="terms" checked /><label for="terms">I agree to the <a
+                    style="color:var(--br);cursor:pointer;">Terms of Service</a> &amp; <a
+                    style="color:var(--br);cursor:pointer;">Privacy Policy</a></label></div>
+              <div class="checkbox-row"><input type="checkbox" id="news" checked /><label for="news">Send me design tips
+                  &amp; exclusive offers</label></div>
+              <button class="auth-btn" onclick="showPage('profile')">Create Account</button>
+              <div class="auth-divider"><span>or sign up with</span></div>
+              <button class="social-btn"><i class="ti ti-brand-google"></i> Continue with Google</button>
+              <div class="auth-terms">Already have an account? <a onclick="switchAuth('signin')">Sign in</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .page -->
+
+  <script>
+    // Hero slider
+    var heroIndex = 0;
+    var heroTotal = 3;
+    var heroTimer = null;
+
+    function heroRender() {
+      for (var i = 0; i < heroTotal; i++) {
+        var slide = document.getElementById('hero-slide-' + i);
+        if (slide) slide.classList.toggle('active', i === heroIndex);
+      }
+      document.querySelectorAll('.hero-dot').forEach(function (d, i) {
+        d.classList.toggle('active', i === heroIndex);
+      });
+    }
+
+    function heroGoTo(i) {
+      heroIndex = i;
+      heroRender();
+      heroRestart();
+    }
+
+    function heroSlide(delta) {
+      heroIndex = (heroIndex + delta + heroTotal) % heroTotal;
+      heroRender();
+      heroRestart();
+    }
+
+    function heroRestart() {
+      if (heroTimer) clearInterval(heroTimer);
+      heroTimer = setInterval(function () { heroSlide(1); }, 5500);
+    }
+    heroRestart();
+
+    var ALL_PAGES = ['home', 'store', 'product', 'profile', 'about', 'contact', 'checkout', 'auth'];
+    var prevPage = 'home';
+
+    function showPage(name) {
+      prevPage = document.querySelector('.nav-tab.active') ?
+        (document.querySelector('.nav-tab.active').textContent.trim().toLowerCase().replace(' ', '') || 'home') : 'home';
+      ALL_PAGES.forEach(function (p) {
+        var el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('hidden', p !== name);
+      });
+      // Update nav tabs
+      var navMap = { home: 'Home', store: 'Store', product: null, profile: null, about: 'About', contact: 'Contact', checkout: 'Checkout', auth: 'Sign In' };
+      document.querySelectorAll('.nav-tab').forEach(function (t) {
+        t.classList.remove('active');
+        if (navMap[name] && t.textContent.trim() === navMap[name]) t.classList.add('active');
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function goBackFromProduct() {
+      showPage('store');
+    }
+
+    function showProductView(name, cat, price, oldPrice, badge) {
+      document.getElementById('pv-name').textContent = name;
+      document.getElementById('pv-cat').textContent = cat;
+      var formatted = parseInt(price.replace(/,/g, '')).toLocaleString('en-IN');
+      document.getElementById('pv-price').textContent = '₹' + formatted;
+      var old = document.getElementById('pv-old-price');
+      var sav = document.getElementById('pv-savings');
+      if (oldPrice && oldPrice !== '') {
+        var oldFormatted = parseInt(oldPrice.replace(/,/g, '')).toLocaleString('en-IN');
+        old.textContent = '₹' + oldFormatted;
+        old.classList.remove('hidden');
+        var diff = parseInt(oldPrice.replace(/,/g, '')) - parseInt(price.replace(/,/g, ''));
+        sav.textContent = 'Save ₹' + diff.toLocaleString('en-IN');
+        sav.classList.remove('hidden');
+      } else {
+        old.classList.add('hidden');
+        sav.classList.add('hidden');
+      }
+      var bEl = document.getElementById('pv-badge');
+      if (badge && badge !== '') {
+        bEl.textContent = badge;
+        bEl.classList.remove('hidden');
+      } else {
+        bEl.classList.add('hidden');
+      }
+      // Reset tabs
+      switchPvTab(document.querySelector('.pv-tab'), 'desc');
+      // Reset qty
+      document.getElementById('pv-qty').textContent = '1';
+      showPage('product');
+    }
+
+    var pvQty = 1;
+    function changeQty(delta) {
+      pvQty = Math.max(1, Math.min(5, pvQty + delta));
+      document.getElementById('pv-qty').textContent = pvQty;
+    }
+
+    function switchPvTab(el, tabId) {
+      document.querySelectorAll('.pv-tab').forEach(function (t) { t.classList.remove('active'); });
+      ['desc', 'spec', 'rev'].forEach(function (id) {
+        var c = document.getElementById('pv-tab-' + id);
+        if (c) c.classList.toggle('hidden', id !== tabId);
+      });
+      if (el) el.classList.add('active');
+    }
+
+    function switchAuth(mode) {
+      var isSignin = mode === 'signin';
+      document.getElementById('form-signin').classList.toggle('hidden', !isSignin);
+      document.getElementById('form-signup').classList.toggle('hidden', isSignin);
+      document.getElementById('tab-signin').classList.toggle('active', isSignin);
+      document.getElementById('tab-signup').classList.toggle('active', !isSignin);
+    }
+
+    function switchProfTab(tabId, el) {
+      ['orders', 'profile', 'address', 'settings'].forEach(function (id) {
+        var c = document.getElementById('prof-tab-' + id);
+        if (c) c.classList.toggle('hidden', id !== tabId);
+      });
+      document.querySelectorAll('.prof-nav-item').forEach(function (n) { n.classList.remove('active'); });
+      if (el) el.classList.add('active');
+    }
+
+    // Thumbnail click for product view
+    document.querySelectorAll('.pv-thumb').forEach(function (t) {
+      t.addEventListener('click', function () {
+        document.querySelectorAll('.pv-thumb').forEach(function (x) { x.classList.remove('active'); });
+        this.classList.add('active');
+      });
+    });
+
+    // Filter check toggle
+    document.querySelectorAll('.filter-check').forEach(function (c) {
+      c.addEventListener('click', function () {
+        this.classList.toggle('on');
+      });
+    });
+
+    // Swatch toggle
+    document.querySelectorAll('.swatch').forEach(function (s) {
+      s.addEventListener('click', function () {
+        document.querySelectorAll('.swatch').forEach(function (x) { x.classList.remove('on'); });
+        this.classList.add('on');
+      });
+    });
+
+    // Product view color
+    document.querySelectorAll('.pv-color').forEach(function (c) {
+      c.addEventListener('click', function () {
+        document.querySelectorAll('.pv-color').forEach(function (x) { x.classList.remove('sel'); });
+        this.classList.add('sel');
+      });
+    });
+
+    // Product view size
+    document.querySelectorAll('.pv-size').forEach(function (s) {
+      s.addEventListener('click', function () {
+        document.querySelectorAll('.pv-size').forEach(function (x) { x.classList.remove('sel'); });
+        this.classList.add('sel');
+      });
+    });
+
+    // Auth tabs
+    document.getElementById('tab-signin').addEventListener('click', function () { switchAuth('signin'); });
+    document.getElementById('tab-signup').addEventListener('click', function () { switchAuth('signup'); });
+  </script>
+
+</html>
